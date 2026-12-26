@@ -344,3 +344,106 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* MOBILNI PRIKAZ CENIKA (KARTICE BREZ VODORAVNEGA DRSA) */
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: visible;
+  }
+
+  .pricing-table {
+    min-width: 0;
+    display: block;
+  }
+
+  .pricing-table thead {
+    display: none;
+  }
+
+  .pricing-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pricing-table tbody tr {
+    display: block;
+    border: 1px solid var(--sand-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    background: #fff;
+  }
+
+  .pricing-table tbody tr.row-highlight {
+    background: #fdfbf6;
+  }
+
+  .pricing-table tbody tr.row-peak {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .pricing-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--sand-border);
+    font-size: 0.92rem;
+    text-align: right;
+  }
+
+  .pricing-table tbody td:first-child {
+    display: block;
+    text-align: left;
+    font-size: 1rem;
+    padding-top: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sand-border);
+    margin-bottom: 4px;
+  }
+
+  .pricing-table tbody td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .pricing-table tbody td:nth-child(2)::before {
+    content: "Termin";
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .pricing-table tbody td:nth-child(3)::before {
+    content: "Cena / noč";
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .pricing-table tbody td:nth-child(4)::before {
+    content: "Min. nočitev";
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Angleške oznake, ko je izbran EN */
+  html[lang="en"] .pricing-table tbody td:nth-child(2)::before {
+    content: "Dates";
+  }
+  html[lang="en"] .pricing-table tbody td:nth-child(3)::before {
+    content: "Price / night";
+  }
+  html[lang="en"] .pricing-table tbody td:nth-child(4)::before {
+    content: "Min. nights";
+  }
+}
