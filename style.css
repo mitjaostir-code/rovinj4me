@@ -60,7 +60,7 @@ body {
 .mobile-menu-btn span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
 .hero {
   position: relative; min-height: 88vh; display: flex; align-items: center; padding: 110px 0 110px;
-  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+  background: url('https://raw.githubusercontent.com/mitjaostir-code/rovinj4me/5f2ef7bef199ab70bb1cb0da8c5c4bcbf9646e27/slike/banner1.jpg') center/cover no-repeat;
 }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10, 40, 48, 0.72) 0%, rgba(10, 40, 48, 0.35) 100%); }
 .hero-content { position: relative; z-index: 2; color: #fff; max-width: 720px; }
