@@ -72,7 +72,7 @@ const DEFAULT_TRANSLATIONS = {
     included_2: "Zasebno parkirišče ob objektu",
     included_3: "Hiter Wi-Fi in 2x klimatska naprava",
     included_4: "Posteljnina in brisače",
-    included_5: "Končno čiščenje za bivanja 5 noči ali več (za krajša bivanja znaša doplačilo za končno čiščenje 45 €)",
+    included_5: "Končno čiščenje za bivanja 5 noči ali več (za krajša bivanja znaša doplačilo za končno čiščenje 50 €)",
     booking_tag: "Razpoložljivost",
     booking_title: "Koledar zasedenosti in povpraševanje",
     booking_desc: "Izberite želena prosta datuma prihoda in odhoda na koledarju ter nam pošljite nezavezujoče povpraševanje.",
@@ -87,6 +87,10 @@ const DEFAULT_TRANSLATIONS = {
     form_phone: "Telefon",
     form_checkin: "Datum prihoda *",
     form_checkout: "Datum odhoda *",
+    calc_placeholder: "Izberite datum prihoda in odhoda za okvirni izračun cene.",
+    calc_nights_label: "Število nočitev",
+    calc_cleaning_label: "Končno čiščenje",
+    calc_total_label: "Okvirni skupni znesek",
     form_adults: "Odrasli",
     form_children: "Otroci",
     form_message: "Sporočilo",
@@ -189,7 +193,7 @@ const DEFAULT_TRANSLATIONS = {
     included_2: "Private parking on site",
     included_3: "Fast Wi-Fi and 2x air conditioning",
     included_4: "Bed linen and towels",
-    included_5: "Final cleaning for stays of 5 nights or more (for shorter stays, final cleaning fee is 45 €)",
+    included_5: "Final cleaning for stays of 5 nights or more (for shorter stays, final cleaning fee is 50 €)",
     booking_tag: "Availability",
     booking_title: "Availability Calendar & Inquiry",
     booking_desc: "Click your preferred check-in and check-out dates on the calendar and send us a non-binding inquiry.",
@@ -204,6 +208,10 @@ const DEFAULT_TRANSLATIONS = {
     form_phone: "Phone",
     form_checkin: "Check-in date *",
     form_checkout: "Check-out date *",
+    calc_placeholder: "Select check-in and check-out dates for a price estimate.",
+    calc_nights_label: "Number of nights",
+    calc_cleaning_label: "Final cleaning",
+    calc_total_label: "Estimated total",
     form_adults: "Adults",
     form_children: "Children",
     form_message: "Message",
@@ -305,6 +313,7 @@ function applyLanguage(lang) {
     if (val) el.textContent = val;
   });
   renderCalendars();
+  if (typeof updatePriceEstimate === 'function') updatePriceEstimate();
 }
 
 function toISODate(date) {
@@ -385,6 +394,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileBtn = document.getElementById("mobileMenuBtn"), navLinks = document.getElementById("navLinks");
   mobileBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
   navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+  document.getElementById("checkIn")?.addEventListener("change", (e) => { selectedCheckIn = e.target.value || null; renderCalendars(); updatePriceEstimate(); });
+  document.getElementById("checkOut")?.addEventListener("change", (e) => { selectedCheckOut = e.target.value || null; renderCalendars(); updatePriceEstimate(); });
   document.getElementById("prevMonthBtn").addEventListener("click", () => { viewDate.setMonth(viewDate.getMonth() - 1); renderCalendars(); });
   document.getElementById("nextMonthBtn").addEventListener("click", () => { viewDate.setMonth(viewDate.getMonth() + 1); renderCalendars(); });
   document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -425,3 +436,111 @@ document.addEventListener("DOMContentLoaded", () => {
   loadTranslationsFromSheet();
   loadCalendarFromSheet();
 });
+
+// =========================================================================
+// OKVIRNI KALKULATOR CENE BIVANJA
+// =========================================================================
+function parsePriceValue(key, fallback) {
+  const raw = translations.sl?.[key] || String(fallback);
+  const num = parseFloat(String(raw).replace(/[^0-9.,]/g, "").replace(",", "."));
+  return Number.isFinite(num) && num > 0 ? num : fallback;
+}
+
+function getNightlyRate(dateObj) {
+  const m = dateObj.getMonth() + 1; // 1..12
+  const d = dateObj.getDate();      // 1..31
+  const md = m * 100 + d;
+
+  const p1 = parsePriceValue("season_1_price", 75);  // 1.1. - 31.3.
+  const p2 = parsePriceValue("season_2_price", 90);  // 1.4. - 15.5. / 1.10. - 31.10.
+  const p3 = parsePriceValue("season_3_price", 110); // Prazniki (Velika noč, 1. maj, Božič, Novo leto)
+  const p4 = parsePriceValue("season_4_price", 115); // 16.5. - 19.6. / 6.9. - 30.9.
+  const p5 = parsePriceValue("season_5_price", 145); // 20.6. - 3.7. / 23.8. - 5.9.
+  const p6 = parsePriceValue("season_6_price", 170); // 4.7. - 22.8.
+
+  // Praznični termini (približno: 1. maj, Božič, Novo leto)
+  if ((md >= 430 && md <= 503) || md >= 1223 || md <= 103) return p3;
+  // Vrhunec sezone: 4. 7. – 22. 8.
+  if (md >= 704 && md <= 822) return p6;
+  // Visoka predsezona / prehod: 20. 6. – 3. 7. / 23. 8. – 5. 9.
+  if ((md >= 620 && md <= 703) || (md >= 823 && md <= 905)) return p5;
+  // Predsezona / posezona: 16. 5. – 19. 6. / 6. 9. – 30. 9.
+  if ((md >= 516 && md <= 619) || (md >= 906 && md <= 930)) return p4;
+  // Zgodnja predsezona / pozna posezona: 1. 4. – 15. 5. / 1. 10. – 31. 10.
+  if ((md >= 401 && md <= 515) || (md >= 1001 && md <= 1031)) return p2;
+  // Nizka sezona: 1. 1. – 31. 3. (in november / december izven praznikov)
+  return p1;
+}
+
+function updatePriceEstimate() {
+  const placeholder = document.getElementById("estimatePlaceholder");
+  const details = document.getElementById("estimateDetails");
+  const estNights = document.getElementById("estNights");
+  const estBaseLabel = document.getElementById("estBaseLabel");
+  const estBasePrice = document.getElementById("estBasePrice");
+  const estCleaning = document.getElementById("estCleaning");
+  const estTotal = document.getElementById("estTotal");
+  const estNote = document.getElementById("estNote");
+  const hiddenInput = document.getElementById("estimatedPriceInput");
+  if (!placeholder || !details) return;
+
+  const ciVal = document.getElementById("checkIn")?.value;
+  const coVal = document.getElementById("checkOut")?.value;
+  if (!ciVal || !coVal || coVal <= ciVal) {
+    placeholder.style.display = "block";
+    details.style.display = "none";
+    if (hiddenInput) hiddenInput.value = "";
+    return;
+  }
+
+  const [y1, m1, d1] = ciVal.split("-").map(Number);
+  const [y2, m2, d2] = coVal.split("-").map(Number);
+  const start = new Date(y1, m1 - 1, d1);
+  const end = new Date(y2, m2 - 1, d2);
+
+  let nights = 0;
+  let baseTotal = 0;
+  const cur = new Date(start);
+  while (cur < end && nights < 365) {
+    baseTotal += getNightlyRate(cur);
+    nights++;
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  if (nights <= 0) {
+    placeholder.style.display = "block";
+    details.style.display = "none";
+    if (hiddenInput) hiddenInput.value = "";
+    return;
+  }
+
+  const cleaningFee = nights >= 5 ? 0 : 50;
+  const grandTotal = baseTotal + cleaningFee;
+  const avgRate = Math.round((baseTotal / nights) * 100) / 100;
+
+  placeholder.style.display = "none";
+  details.style.display = "block";
+  estNights.textContent = String(nights);
+  estBaseLabel.textContent = currentLang === "sl"
+    ? `Bivanje (${nights} × ~${avgRate} €)`
+    : `Stay (${nights} × ~${avgRate} €)`;
+  estBasePrice.textContent = `${baseTotal} €`;
+  estCleaning.textContent = cleaningFee === 0
+    ? (currentLang === "sl" ? "Vključeno (0 €)" : "Included (0 €)")
+    : `${cleaningFee} €`;
+  estTotal.textContent = `${grandTotal} €`;
+
+  if (nights >= 5) {
+    estNote.textContent = currentLang === "sl"
+      ? "Končno čiščenje je vključeno v ceno (bivanje 5 noči ali več). Izračun je okviren."
+      : "Final cleaning is included (stays of 5 nights or more). This is an estimate.";
+  } else {
+    estNote.textContent = currentLang === "sl"
+      ? "Za bivanja krajša od 5 noči je vključeno doplačilo za končno čiščenje 50 €. Izračun je okviren."
+      : "For stays shorter than 5 nights, a 50 € final cleaning fee applies. This is an estimate.";
+  }
+
+  if (hiddenInput) {
+    hiddenInput.value = `${grandTotal} € (${nights} nočitev, čiščenje: ${cleaningFee} €)`;
+  }
+}

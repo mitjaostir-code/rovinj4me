@@ -447,3 +447,51 @@ body {
     content: "Min. nights";
   }
 }
+
+/* OKVIRNI KALKULATOR CENE */
+.price-estimate-box {
+  background: var(--bg-sand);
+  border: 1px solid var(--sand-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.estimate-placeholder {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.estimate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  color: var(--text);
+}
+
+.estimate-row strong {
+  font-weight: 700;
+}
+
+.estimate-row.estimate-total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sand-border);
+  font-size: 1.02rem;
+}
+
+.estimate-row.estimate-total strong {
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+
+.estimate-note {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}

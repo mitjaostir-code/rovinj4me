@@ -289,7 +289,7 @@
             <li data-i18n="included_2">Zasebno parkirišče ob objektu</li>
             <li data-i18n="included_3">Hiter Wi-Fi in 2x klimatska naprava</li>
             <li data-i18n="included_4">Posteljnina in brisače</li>
-            <li data-i18n="included_5">Končno čiščenje za bivanja 5 noči ali več (za krajša bivanja znaša doplačilo za končno čiščenje 45 €)</li>
+            <li data-i18n="included_5">Končno čiščenje za bivanja 5 noči ali več (za krajša bivanja znaša doplačilo za končno čiščenje 50 €)</li>
           </ul>
         </div>
       </div>
@@ -363,6 +363,33 @@
                 <input type="date" id="checkOut" name="check_out" required />
               </div>
             </div>
+
+            <!-- OKVIRNI KALKULATOR BIVANJA -->
+            <div class="price-estimate-box" id="priceEstimateBox" aria-live="polite">
+              <div class="estimate-placeholder" id="estimatePlaceholder" data-i18n="calc_placeholder">
+                Izberite datum prihoda in odhoda za okvirni izračun cene.
+              </div>
+              <div class="estimate-details" id="estimateDetails" style="display:none;">
+                <div class="estimate-row">
+                  <span data-i18n="calc_nights_label">Število nočitev</span>
+                  <strong id="estNights">0</strong>
+                </div>
+                <div class="estimate-row">
+                  <span id="estBaseLabel">Nočitve</span>
+                  <strong id="estBasePrice">0 €</strong>
+                </div>
+                <div class="estimate-row">
+                  <span data-i18n="calc_cleaning_label">Končno čiščenje</span>
+                  <strong id="estCleaning">0 €</strong>
+                </div>
+                <div class="estimate-row estimate-total">
+                  <span data-i18n="calc_total_label">Okvirni skupni znesek</span>
+                  <strong id="estTotal">0 €</strong>
+                </div>
+                <p class="estimate-note" id="estNote"></p>
+              </div>
+            </div>
+            <input type="hidden" name="estimated_price" id="estimatedPriceInput" value="">
 
             <div class="form-row">
               <div class="form-group">
