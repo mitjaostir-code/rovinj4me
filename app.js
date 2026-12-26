@@ -111,7 +111,7 @@ const DEFAULT_TRANSLATIONS = {
     rev_3_text: "»Odlična lokacija z zasebnim parkiriščem, kar je v Rovinju ogromna prednost. Hiter Wi-Fi in mirna soseska sta poskrbela za popoln sproščujoč dopust v dvoje.«",
     rev_3_name: "Petra H.",
     rev_3_meta: "Slovenija • Junij 2026",
-    rev_4_text: "»Vse je točno tako kot na fotografijah – svetlo, moderno in zelo udobno. Lokacija je mirna, a hkrati blizu vsega potrebnega za brezskrben dopust. Toplo priporočamo!«",
+    rev_4_text: "»Vse je tako kot na fotografijah – svetlo, moderno in zelo udobno. Lokacija je mirna, a hkrati blizu vsega potrebnega za brezskrben dopust. Toplo priporočamo!«",
     rev_4_name: "Marco & Giulia R.",
     rev_4_meta: "Italija • September 2026",
     footer_copy: "© 2026 Rovinj 4 Me. Vse pravice pridržane."
