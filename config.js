@@ -6,7 +6,7 @@
 
 window.APP_CONFIG = {
   // 1. Povezava CSV do zavihka "Besedila" (stolpci: kljuc | sl | en)
-  besedilaCsvUrl: "",
+  besedilaCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSYGJXavebiWWFnSGxFJi_hx0zcIB-SNgdB5Bm-UvGXiDdMIz4Y326wCpUPZzFw4WvYbNwyIpLom-gF/pub?gid=1741705879&single=true&output=csv",
 
   // 2. Povezava CSV do zavihka "Koledar" (stolpci: od_datum | do_datum | status)
   koledarCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSYGJXavebiWWFnSGxFJi_hx0zcIB-SNgdB5Bm-UvGXiDdMIz4Y326wCpUPZzFw4WvYbNwyIpLom-gF/pub?gid=401936230&single=true&output=csv",
