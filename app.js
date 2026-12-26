@@ -61,11 +61,11 @@ const DEFAULT_TRANSLATIONS = {
     season_6_name: "Vrhunec sezone",
     season_6_dates: "4. 7. – 22. 8.",
     season_6_min: "7 (sob–sob)",
-    season_1_price: "75 €",
+    season_1_price: "70 €",
     season_2_price: "90 €",
     season_3_price: "110 €",
-    season_4_price: "115 €",
-    season_5_price: "145 €",
+    season_4_price: "120 €",
+    season_5_price: "150 €",
     season_6_price: "170 €",
     included_title: "V ceno je vključeno:",
     included_1: "Turistična taksa in prijava gostov",
@@ -182,11 +182,11 @@ const DEFAULT_TRANSLATIONS = {
     season_6_name: "Peak season",
     season_6_dates: "Jul 4 – Aug 22",
     season_6_min: "7 (Sat–Sat)",
-    season_1_price: "75 €",
+    season_1_price: "70 €",
     season_2_price: "90 €",
     season_3_price: "110 €",
-    season_4_price: "115 €",
-    season_5_price: "145 €",
+    season_4_price: "120 €",
+    season_5_price: "150 €",
     season_6_price: "170 €",
     included_title: "Included in the price:",
     included_1: "Tourist tax and guest registration",
@@ -452,15 +452,12 @@ function getNightlyRate(dateObj) {
   const d = dateObj.getDate();      // 1..31
   const md = m * 100 + d;
 
-  const p1 = parsePriceValue("season_1_price", 75);  // 1.1. - 31.3.
+  const p1 = parsePriceValue("season_1_price", 70);  // 1.1. - 31.3.
   const p2 = parsePriceValue("season_2_price", 90);  // 1.4. - 15.5. / 1.10. - 31.10.
-  const p3 = parsePriceValue("season_3_price", 110); // Prazniki (Velika noč, 1. maj, Božič, Novo leto)
-  const p4 = parsePriceValue("season_4_price", 115); // 16.5. - 19.6. / 6.9. - 30.9.
-  const p5 = parsePriceValue("season_5_price", 145); // 20.6. - 3.7. / 23.8. - 5.9.
+  const p4 = parsePriceValue("season_4_price", 120); // 16.5. - 19.6. / 6.9. - 30.9.
+  const p5 = parsePriceValue("season_5_price", 150); // 20.6. - 3.7. / 23.8. - 5.9.
   const p6 = parsePriceValue("season_6_price", 170); // 4.7. - 22.8.
 
-  // Praznični termini (približno: 1. maj, Božič, Novo leto)
-  if ((md >= 430 && md <= 503) || md >= 1223 || md <= 103) return p3;
   // Vrhunec sezone: 4. 7. – 22. 8.
   if (md >= 704 && md <= 822) return p6;
   // Visoka predsezona / prehod: 20. 6. – 3. 7. / 23. 8. – 5. 9.
