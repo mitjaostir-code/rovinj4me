@@ -385,6 +385,7 @@ function handleDateClick(iso) {
     document.getElementById("checkOut").value = iso;
   }
   renderCalendars();
+  if (typeof updatePriceEstimate === "function") updatePriceEstimate();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -424,7 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (data.success) {
         feedback.classList.add("success");
         feedback.textContent = currentLang === "sl" ? "Hvala! Vaše povpraševanje je bilo uspešno poslano." : "Thank you! Your inquiry has been sent successfully.";
-        form.reset(); selectedCheckIn = null; selectedCheckOut = null; renderCalendars();
+        form.reset(); selectedCheckIn = null; selectedCheckOut = null; renderCalendars(); if (typeof updatePriceEstimate === "function") updatePriceEstimate();
       } else { throw new Error(data.message || "Error"); }
     } catch (err) {
       feedback.classList.add("error");
