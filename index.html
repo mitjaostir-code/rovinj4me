@@ -14,15 +14,15 @@
   <!-- FIKSNA NAVIGACIJA -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#hero" class="logo">
-        <span class="logo-dot"></span>
-        Rovinj 4 Me
+      <a href="#hero" class="logo" aria-label="Rovinj 4 Me">
+        <img src="slike/Logo-Rovinj4me.png" alt="Rovinj 4 Me" class="logo-img">
       </a>
 
       <nav class="nav-links" id="navLinks">
         <a href="#prednosti" data-i18n="nav_highlights">Prednosti</a>
         <a href="#apartma" data-i18n="nav_apartment">O apartmaju</a>
         <a href="#galerija" data-i18n="nav_gallery">Galerija</a>
+        <a href="#cenik" data-i18n="nav_prices">Cenik</a>
         <a href="#rezervacija" data-i18n="nav_calendar">Termini</a>
         <a href="#lokacija" data-i18n="nav_location">Lokacija</a>
       </nav>
@@ -220,8 +220,85 @@
     </div>
   </section>
 
+  <!-- 4b. CENIK BIVANJA -->
+  <section id="cenik" class="section bg-sand">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="prices_tag">Cenik</span>
+        <h2 data-i18n="prices_title">Cenik bivanja</h2>
+        <p class="section-desc" data-i18n="prices_desc">
+          Pregledne cene na nočitev po sezonah. Vse cene veljajo za najem celotnega apartmaja (2 + 2 osebi).
+        </p>
+      </div>
+
+      <div class="pricing-card">
+        <div class="table-responsive">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th data-i18n="price_col_season">Sezona</th>
+                <th data-i18n="price_col_dates">Termin</th>
+                <th data-i18n="price_col_rate">Cena / noč</th>
+                <th data-i18n="price_col_min">Min. št. nočitev</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="season_1_name">Nizka sezona</strong></td>
+                <td data-i18n="season_1_dates">1. 1. – 31. 3. (razen praznikov)</td>
+                <td class="price-cell">75 €</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="season_2_name">Zgodnja predsezona / pozna posezona</strong></td>
+                <td data-i18n="season_2_dates">1. 4. – 15. 5. / 1. 10. – 31. 10.</td>
+                <td class="price-cell">90 €</td>
+                <td>3</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong data-i18n="season_3_name">Prazniki (Velika noč, 1. maj, Božič, Novo leto)</strong></td>
+                <td data-i18n="season_3_dates">Praznični termini</td>
+                <td class="price-cell">110 €</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="season_4_name">Predsezona / posezona</strong></td>
+                <td data-i18n="season_4_dates">16. 5. – 19. 6. / 6. 9. – 30. 9.</td>
+                <td class="price-cell">115 €</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="season_5_name">Visoka predsezona / prehod</strong></td>
+                <td data-i18n="season_5_dates">20. 6. – 3. 7. / 23. 8. – 5. 9.</td>
+                <td class="price-cell">145 €</td>
+                <td>5</td>
+              </tr>
+              <tr class="row-peak">
+                <td><strong data-i18n="season_6_name">Vrhunec sezone</strong></td>
+                <td data-i18n="season_6_dates">4. 7. – 22. 8.</td>
+                <td class="price-cell">170 €</td>
+                <td data-i18n="season_6_min">7 (sob–sob)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="included-box">
+          <h3 data-i18n="included_title">V ceno je vključeno:</h3>
+          <ul class="included-list">
+            <li data-i18n="included_1">Turistična taksa in prijava gostov</li>
+            <li data-i18n="included_2">Zasebno parkirišče ob objektu</li>
+            <li data-i18n="included_3">Hiter Wi-Fi in 2x klimatska naprava</li>
+            <li data-i18n="included_4">Posteljnina in brisače</li>
+            <li data-i18n="included_5">Končno čiščenje za bivanja 5 noči ali več (za krajša bivanja znaša doplačilo za končno čiščenje 45 €)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. KOLEDAR ZASEDENOSTI IN OBRAZEC ZA POVPRAŠEVANJE -->
-  <section id="rezervacija" class="section bg-sand">
+  <section id="rezervacija" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-tag" data-i18n="booking_tag">Razpoložljivost</span>
@@ -324,7 +401,7 @@
   </section>
 
   <!-- 6. LOKACIJA IN O NAS -->
-  <section id="lokacija" class="section">
+  <section id="lokacija" class="section bg-sand">
     <div class="container">
       <div class="location-grid">
         <div class="about-us-box">

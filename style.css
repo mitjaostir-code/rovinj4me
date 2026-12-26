@@ -162,3 +162,129 @@ body {
   .highlights-grid, .amenities-grid, .gallery-grid, .form-row { grid-template-columns: 1fr; }
   .section { padding: 60px 0; }
 }
+
+/* LOGO SLIKA */
+.logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* CENIK BIVANJA */
+.pricing-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--sand-border);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 15px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--sand-border);
+  font-size: 0.96rem;
+}
+
+.pricing-table thead th {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pricing-table thead th:first-child {
+  border-top-left-radius: var(--radius-sm);
+}
+
+.pricing-table thead th:last-child {
+  border-top-right-radius: var(--radius-sm);
+}
+
+.pricing-table tbody tr:hover {
+  background: var(--bg-sand);
+}
+
+.pricing-table tbody tr.row-highlight {
+  background: #fdfbf6;
+}
+
+.pricing-table tbody tr.row-peak {
+  background: var(--primary-light);
+}
+
+.pricing-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.price-cell {
+  font-weight: 800;
+  color: var(--primary-dark);
+  font-size: 1.08rem;
+  white-space: nowrap;
+}
+
+.included-box {
+  margin-top: 26px;
+  padding: 22px 24px;
+  background: var(--bg-sand);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--sand-border);
+}
+
+.included-box h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.included-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+}
+
+.included-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.included-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .included-list {
+    grid-template-columns: 1fr;
+  }
+  .pricing-card {
+    padding: 18px;
+  }
+  .logo-img {
+    height: 38px;
+  }
+}
