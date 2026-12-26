@@ -19,7 +19,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; }
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--text);
@@ -28,7 +28,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.section { padding: 80px 0; scroll-margin-top: 84px; }
+.section { padding: 48px 0 72px; scroll-margin-top: 72px; }
 .bg-sand { background: var(--bg-sand); }
 .section-header { text-align: center; max-width: 700px; margin: 0 auto 48px; }
 .section-tag {
@@ -74,7 +74,7 @@ body {
 .btn-glass { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); }
 .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
 .btn-full { width: 100%; }
-.highlights-section { padding: 48px 0 60px; margin-top: 0; position: relative; z-index: 3; scroll-margin-top: 80px; }
+.highlights-section { padding: 48px 0 60px; margin-top: 0; position: relative; z-index: 3; scroll-margin-top: 72px; }
 .highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .highlight-card { background: #fff; border-radius: var(--radius); padding: 26px 22px; box-shadow: var(--shadow); border: 1px solid rgba(233, 226, 213, 0.6); text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
 .highlight-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
