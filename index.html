@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rovinj 4 Me – Počitniški apartma ob morju</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FIKSNA NAVIGACIJA -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-dot"></span>
+        Rovinj 4 Me
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#prednosti" data-i18n="nav_highlights">Prednosti</a>
+        <a href="#apartma" data-i18n="nav_apartment">O apartmaju</a>
+        <a href="#galerija" data-i18n="nav_gallery">Galerija</a>
+        <a href="#rezervacija" data-i18n="nav_calendar">Termini</a>
+        <a href="#lokacija" data-i18n="nav_location">Lokacija</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="sl">SL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SEKCIJA -->
+  <section id="hero" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-badge" data-i18n="hero_badge">Valsavie 4, Rovinj • 200 m od plaže</span>
+      <h1 data-i18n="hero_title">Rovinj 4 Me – Vaš mirni kotiček ob morju</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Sodoben apartma na mirni lokaciji Valsavie 4, le 200 m od plaže
+      </p>
+      <div class="hero-buttons">
+        <a href="#rezervacija" class="btn btn-primary" data-i18n="hero_cta">Preveri proste termine</a>
+        <a href="#galerija" class="btn btn-glass" data-i18n="hero_cta_secondary">Oglej si galerijo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KLJUČNE PREDNOSTI (4 KARTICE) -->
+  <section id="prednosti" class="section highlights-section">
+    <div class="container">
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 data-i18n="feat_1_title">Kapaciteta</h3>
+          <p data-i18n="feat_1_val">2 + 2 osebi</p>
+        </div>
+
+        <div class="highlight-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3 data-i18n="feat_2_title">Velikost</h3>
+          <p data-i18n="feat_2_val">40 m² + 10 m² balkon</p>
+        </div>
+
+        <div class="highlight-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+          </div>
+          <h3 data-i18n="feat_3_title">Plaža</h3>
+          <p data-i18n="feat_3_val">Le 200 m do morja</p>
+        </div>
+
+        <div class="highlight-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="7.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="18.5" r="2.5"/><path d="M5 11l2-6h10l2 6"/></svg>
+          </div>
+          <h3 data-i18n="feat_4_title">Parkirišče</h3>
+          <p data-i18n="feat_4_val">Zasebno parkirišče vključeno</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. O APARTMAJU IN OPREMA -->
+  <section id="apartma" class="section bg-sand">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="about_tag">Udobje & Sprostitev</span>
+        <h2 data-i18n="about_title">O apartmaju in opremi</h2>
+        <p class="section-desc" data-i18n="about_desc">
+          Svetel in sodobno opremljen apartma je popolna izbira za pare ali družine, ki si želijo brezskrbnega dopusta v mirnem predelu Rovinja. Le nekaj minut hoje vas loči od kristalno čistega morja, borovih gozdičkov in urejenih plaž, medtem ko vam prostoren balkon nudi idealen kotiček za jutranjo kavo ali večerno peko na žaru.
+        </p>
+      </div>
+
+      <div class="amenities-grid">
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="amen_1_title">2x klimatska naprava</h4>
+            <p data-i18n="amen_1_desc">Prijetna temperatura v vseh prostorih</p>
+          </div>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="amen_2_title">Hiter Wi-Fi in velik TV</h4>
+            <p data-i18n="amen_2_desc">Zanesljiva povezava in večerna zabava</p>
+          </div>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="amen_3_title">Popolnoma opremljena kuhinja</h4>
+            <p data-i18n="amen_3_desc">Indukcija, pomivalni stroj in hladilnik z zamrzovalnikom</p>
+          </div>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="amen_4_title">Balkon 10 m² z žarom</h4>
+            <p data-i18n="amen_4_desc">Udobna sedežna garnitura za uživanje na zraku</p>
+          </div>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="amen_5_title">Udobna ležišča</h4>
+            <p data-i18n="amen_5_desc">Zakonska postelja, pograd in raztegljiv kavč</p>
+          </div>
+        </div>
+
+        <div class="amenity-item">
+          <div class="amenity-icon amenity-icon-muted">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <div>
+            <h4 data-i18n="amen_6_title">Hišni red</h4>
+            <p data-i18n="amen_6_desc">Hišni ljubljenčki in kajenje niso dovoljeni</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALERIJA FOTOGRAFIJ -->
+  <section id="galerija" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="gallery_tag">Fotogalerija</span>
+        <h2 data-i18n="gallery_title">Oglejte si svoj prihodnji dopust</h2>
+      </div>
+
+      <div class="gallery-filters" role="tablist">
+        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Vse</button>
+        <button class="filter-btn" data-filter="living" data-i18n="filter_living">Dnevni prostor in kuhinja</button>
+        <button class="filter-btn" data-filter="bedroom" data-i18n="filter_bedroom">Spalnica</button>
+        <button class="filter-btn" data-filter="bathroom" data-i18n="filter_bathroom">Kopalnica</button>
+        <button class="filter-btn" data-filter="balcony" data-i18n="filter_balcony">Balkon</button>
+      </div>
+
+      <!--
+        ==================================================================
+        SLIKE V GALERIJI:
+        1. Svoje slike shranite v mapo "slike/" (npr. slike/dnevna-1.jpg).
+        2. Tukaj zamenjajte povezavo v src="..." (npr. src="slike/dnevna-1.jpg").
+        3. Za VEČ slik samo skopirajte eno vrstico <figure>...</figure> in jo prilepite spodaj.
+        4. Kategorije za filter (data-category): living | bedroom | bathroom | balcony
+        ==================================================================
+      -->
+      <div class="gallery-grid" id="galleryGrid">
+        <figure class="gallery-item" data-category="living">
+          <img src="slike/dnevna-1.jpg" alt="Dnevni prostor" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="living">
+          <img src="slike/kuhinja-1.jpg" alt="Kuhinja 1" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="living">
+          <img src="slike/kuhinja-2.jpg" alt="Kuhinja 2" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="bedroom">
+          <img src="slike/spalnica-1.jpg" alt="Spalnica 1" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="bedroom">
+          <img src="slike/spalnica-2.jpg" alt="Spalnica 2" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="bathroom">
+          <img src="slike/kopalnica-1.jpg" alt="Kopalnica 1" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="bathroom">
+          <img src="slike/kopalnica-2.jpg" alt="Kopalnica 2" loading="lazy">
+        </figure>
+        <figure class="gallery-item" data-category="balcony">
+          <img src="slike/balkon-1.jpg" alt="Balkon" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KOLEDAR ZASEDENOSTI IN OBRAZEC ZA POVPRAŠEVANJE -->
+  <section id="rezervacija" class="section bg-sand">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="booking_tag">Razpoložljivost</span>
+        <h2 data-i18n="booking_title">Koledar zasedenosti in povpraševanje</h2>
+        <p class="section-desc" data-i18n="booking_desc">
+          Izberite želena prosta datuma prihoda in odhoda na koledarju ter nam pošljite nezavezujoče povpraševanje.
+        </p>
+      </div>
+
+      <div class="booking-layout">
+        <!-- LEVO: KOLEDAR -->
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
+            <span class="cal-header-note" data-i18n="cal_hint">Kliknite datum prihoda in odhoda</span>
+            <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="Next month">&rarr;</button>
+          </div>
+
+          <div class="calendars-wrapper" id="calendarsWrapper">
+            <!-- Dinamično generirana 2 meseca -->
+          </div>
+
+          <div class="calendar-legend">
+            <div class="legend-item"><span class="dot dot-free"></span><span data-i18n="legend_free">Prosto</span></div>
+            <div class="legend-item"><span class="dot dot-booked"></span><span data-i18n="legend_booked">Zasedeno</span></div>
+            <div class="legend-item"><span class="dot dot-selected"></span><span data-i18n="legend_selected">Izbrano</span></div>
+            <div class="legend-item"><span class="dot dot-past"></span><span data-i18n="legend_past">Preteklo</span></div>
+          </div>
+          <p class="cal-status-msg" id="calStatusMsg"></p>
+        </div>
+
+        <!-- DESNO: OBRAZEC -->
+        <div class="form-card">
+          <h3 data-i18n="form_title">Pošljite povpraševanje</h3>
+          <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" id="web3formsKey" value="">
+            <input type="hidden" name="subject" value="Novo povpraševanje - Rovinj 4 Me">
+            <input type="hidden" name="from_name" value="Rovinj 4 Me Spletna stran">
+
+            <div class="form-group">
+              <label for="fullName" data-i18n="form_name">Ime in priimek *</label>
+              <input type="text" id="fullName" name="name" required placeholder="Ana Novak" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email" data-i18n="form_email">E-pošta *</label>
+                <input type="email" id="email" name="email" required placeholder="ana@primer.si" />
+              </div>
+              <div class="form-group">
+                <label for="phone" data-i18n="form_phone">Telefon</label>
+                <input type="tel" id="phone" name="phone" placeholder="+386 41 000 000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkIn" data-i18n="form_checkin">Datum prihoda *</label>
+                <input type="date" id="checkIn" name="check_in" required />
+              </div>
+              <div class="form-group">
+                <label for="checkOut" data-i18n="form_checkout">Datum odhoda *</label>
+                <input type="date" id="checkOut" name="check_out" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adults" data-i18n="form_adults">Odrasli</label>
+                <select id="adults" name="adults">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="children" data-i18n="form_children">Otroci</label>
+                <select id="children" name="children">
+                  <option value="0" selected>0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message" data-i18n="form_message">Sporočilo</label>
+              <textarea id="message" name="message" rows="3" placeholder=""></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn" data-i18n="form_submit">
+              Pošlji povpraševanje
+            </button>
+            <p class="form-feedback" id="formFeedback"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LOKACIJA IN O NAS -->
+  <section id="lokacija" class="section">
+    <div class="container">
+      <div class="location-grid">
+        <div class="about-us-box">
+          <span class="section-tag" data-i18n="host_tag">O nas</span>
+          <h2 data-i18n="host_title">Družinska gostoljubnost v srcu Rovinja</h2>
+          <p data-i18n="host_desc">
+            Smo družina, ki obožuje Rovinj in si želi, da se boste v našem apartmaju počutili kot doma. Z veseljem vam svetujemo glede najlepših skritih zalivov, lokalnih restavracij, kolesarskih poti in družinskih izletov.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <strong>📍 <span data-i18n="contact_address_label">Naslov:</span></strong>
+              <span>Valsavie 4, 52210 Rovinj, Hrvaška</span>
+            </div>
+            <div class="contact-item">
+              <strong>✉️ <span data-i18n="contact_email_label">E-pošta:</span></strong>
+              <a href="mailto:info@rovinj4me.com">info@rovinj4me.com</a>
+            </div>
+            <div class="contact-item">
+              <strong>🌐 <span data-i18n="contact_web_label">Spletna stran:</span></strong>
+              <a href="https://www.rovinj4me.com" target="_blank" rel="noopener">www.rovinj4me.com</a>
+            </div>
+            <div class="contact-item">
+              <strong>🏖️ <span data-i18n="contact_beach_label">Bližnja plaža:</span></strong>
+              <a href="https://rovinj.travel/sl/plaze/plaza-borik/" target="_blank" rel="noopener noreferrer" data-i18n="contact_beach_link">Plaža Borik (200 m)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Valsavie 4, Rovinj"
+            src="https://maps.google.com/maps?q=Valsavie%204,%20Rovinj,%20Croatia&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOGA STRANI -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer_copy">© 2026 Rovinj 4 Me. Vse pravice pridržane.</p>
+      <p>Valsavie 4, Rovinj • <a href="mailto:info@rovinj4me.com">info@rovinj4me.com</a></p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
